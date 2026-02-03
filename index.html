@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Saint-Valentin 💖</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6eb;
+      margin-top: 100px;
+    }
+    button {
+      font-size: 18px;
+      padding: 10px 20px;
+      margin: 15px;
+      cursor: pointer;
+    }
+    #noBtn {
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="question"></h1>
+
+  <button onclick="yesClick()">Oui 💖</button>
+  <button id="noBtn" onmouseover="moveNo()">Non 😅</button>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name") || "Mon amour";
+    const senderName = "Your Dope";
+
+    document.getElementById("question").innerText =
+      `${name}, veux-tu être ma Valentine ? 💕`;
+
+    function yesClick() {
+      document.body.innerHTML =
+        `<h1>Tu viens de rendre <strong>${senderName}</strong> très heureux(se) ❤️</h1>
+         <p>Merci d’avoir dit oui 🥰</p>`;
+    }
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      const btn = document.getElementById("noBtn");
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+  </script>
+
+</body>
+</html>
